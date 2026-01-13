@@ -44,27 +44,15 @@ namespace Infrastructure.Repository
             return true;
         }
 
-        public async Task<List<GetAllAttendanaceDto>> GetAllAttendeesAsync()
+        public async Task<List<AttendeeEntity>> GetAllAttendeesAsync()
         {
-            var attendees = await _context.Attendees
-                .Select(a => new GetAllAttendanaceDto
-                {
-                    Title = a.Title,
-                    Date = a.Date,
-                    Description = a.Description,
-                    Category = a.Category,
-                    IsCancelled = a.IsCancelled,
-                    City = a.City,
-                    Venue = a.Venue,
-                    Latitude = a.Latitude,
-                    Longitude = a.Longitude
-                })
-                .ToListAsync();
+            var attendees = await _context.Attendees.ToListAsync();
+                
 
             return attendees;
         }
 
-        public async Task<GetAllAttendanaceDto?> GetAttendeeByIdAsync(string id)
+        public async Task<AttendeeEntity?> GetAttendeeByIdAsync(string id)
         {
             var attendeeEntity = await _context.Attendees
                 .FirstOrDefaultAsync(x => x.Id == id);
@@ -72,20 +60,9 @@ namespace Infrastructure.Repository
             if (attendeeEntity == null)
                 return null;
 
-            var attendeeDto = new GetAllAttendanaceDto
-            {
-                Title = attendeeEntity.Title,
-                Date = attendeeEntity.Date,
-                Description = attendeeEntity.Description,
-                Category = attendeeEntity.Category,
-                IsCancelled = attendeeEntity.IsCancelled,
-                City = attendeeEntity.City,
-                Venue = attendeeEntity.Venue,
-                Latitude = attendeeEntity.Latitude,
-                Longitude = attendeeEntity.Longitude
-            };
+            
 
-            return attendeeDto;
+            return attendeeEntity;
         }
 
         public async Task<bool> UpdateAttendeeAsync(string id, UpdateAttendanceDto updateAttendanceDto)

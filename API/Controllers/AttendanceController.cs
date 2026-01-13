@@ -1,5 +1,8 @@
-﻿using Domain.Entity.DTOS;
+﻿using Application.Attendance.Query.GetAllAttendance;
+using Application.Attendance.Query.GetById;
+using Domain.Entity.DTOS;
 using Domain.Interface;
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,22 +13,24 @@ namespace API.Controllers
     public class AttendanceController : ControllerBase
     {
         private readonly IAttendeeRepository _attendeeRepository;
-        public AttendanceController(IAttendeeRepository attendeeRepository)
+        private readonly IMediator _mediator;
+        public AttendanceController(IAttendeeRepository attendeeRepository, IMediator mediator)
         {
             _attendeeRepository = attendeeRepository;
+            _mediator = mediator;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllAttendees()
         {
-            var attendees = await _attendeeRepository.GetAllAttendeesAsync();
+            var attendees = await _mediator.Send(new GetAllAttendanceQuery());
             return Ok(attendees);
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetAttendeeById(string id)
         {
-            var attendee = await _attendeeRepository.GetAttendeeByIdAsync(id);
+            var attendee = await _mediator.Send(new GetByIdQuery(id));
             if (attendee == null)
                 return NotFound();
             return Ok(attendee);

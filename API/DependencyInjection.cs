@@ -1,4 +1,5 @@
 ﻿using Infrastructure.Data;
+using Application.Attendance.Extension;
 namespace API
 {
     public static class DependencyInjection
@@ -6,7 +7,7 @@ namespace API
         public static void AddApiServices(this IServiceCollection services)
         {
            services.AddDataInfrastructure();
-      
+            services.AddAttendanceApplicationServices();
         }
     }
 }

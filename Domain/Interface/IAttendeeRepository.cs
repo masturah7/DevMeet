@@ -10,8 +10,8 @@ namespace Domain.Interface
 {
     public interface IAttendeeRepository
     {
-        Task <List<GetAllAttendanaceDto>> GetAllAttendeesAsync();
-        Task <GetAllAttendanaceDto?> GetAttendeeByIdAsync(string id);
+        Task <List<AttendeeEntity>> GetAllAttendeesAsync();
+        Task <AttendeeEntity?> GetAttendeeByIdAsync(string id);
 
         Task <AttendeeEntity?> CreateAttendeeAsync(CreateAttendanceDto createAttendanceDto);
 
